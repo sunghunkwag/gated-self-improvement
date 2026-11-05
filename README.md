@@ -207,4 +207,4 @@ the boundary of what it does *not* show. If a claim can't survive that, it isn't
 
 ## License
 
-[Apache-2.0](LICENSE). © 2026 Sung Hun Kwag. LLM-free by design; contributions welcome via issues/PRs.
+[Apache-2.0](LICENSE). © 2026 Intelligence Research Project. LLM-free by design; contributions welcome via issues/PRs.
