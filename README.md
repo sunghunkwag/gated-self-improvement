@@ -41,6 +41,12 @@ loop. The **GATED** arm may admit building blocks it discovers about itself; the
 cannot. The gap between them — never the raw number — is the evidence. (A fully interactive 3D
 version — drag to orbit, click the result orbs — is in `index.html`; open it in any browser.)
 
+## Skill transfer
+
+The v4 solver learns reusable sequences of list operations from verified solutions. It tries the resulting library on 12 validation tasks and adopts it when it solves more of them than the same search with an empty library. On a separately frozen replication with 128 seeds, the learned solver solved **608 of 3,072** held-out tasks; clearing its library reduced that to **501**. Both searches had a cap of 3,000 primitive applications per task. The learned solver spent about 7% more steps in total under that cap. These tasks test transfer across families of synthetic byte-list transformations.
+
+Run a single seed locally with `PYTHONPATH=src python -m rsi_v4`. To infer a program for your own examples, use `python -m rsi_v4.solve_task task.json` with the same Python path. [Results, input format and reproduction commands](results/V4_SKILL_TRANSFER.md).
+
 ## Results at a glance
 
 **v3 upgrade (see [`results/UPGRADE_V3_RESULTS.md`](results/UPGRADE_V3_RESULTS.md)):** v3 targets v2's failed H2
