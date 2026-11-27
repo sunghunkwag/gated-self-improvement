@@ -1,0 +1,16 @@
+{
+  "question": "Does a library learned from verified training solutions improve a fixed search procedure on unseen task families?",
+  "development_seeds": [64000, 64001, 64002, 64003],
+  "first_evaluation_seed": 78400,
+  "evaluation_seeds": 24,
+  "final_tasks_per_seed": 24,
+  "budget_per_task": 3000,
+  "generator": "rsi_v3.tasks",
+  "training": "40 TRAIN tasks; rank contiguous fragments supported by distinct verified solutions",
+  "selection": "first 12 META-VAL tasks; adopt the library only on a strict increase in verified solves",
+  "primary": "per-seed learned minus reset solves on holdout_ext; average over all seeds including rejected libraries",
+  "uncertainty": "percentile bootstrap over paired seeds; 10000 resamples, random.Random(78400), ordered values at indices 249 and 9749",
+  "positive_result": "lower endpoint of the paired-seed interval greater than zero",
+  "secondary": "original base evolutionary solver with a cap on whole-program executions; descriptive only",
+  "stopping": "run all 24 seeds once, keep all rows, no interim model selection"
+}
